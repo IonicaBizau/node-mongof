@@ -66,7 +66,7 @@ Inits the collection and returns the collection instance.
  - `outputFile` (String): The path to the output file.
  - `collection` (String): The collection that should be synced.
  - `outFields` (String): An object with fields that should be exported/ignored on stringify (default: `{_id: 0}`).
- - `autoInit` (Boolean): If `true`, the collection will be inited with input data.
+ - `autoInit` (Boolean): If `true`, the collection will be inited with input data. To keep the document ids when syncing back from the JSON file, export them by setting `outFields` to `{}`: `_id` strings are restored as ObjectIDs.
 - **Function** `callback`: The callback function
 
 #### Return

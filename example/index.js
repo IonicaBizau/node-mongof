@@ -59,7 +59,7 @@ var MyDatabase = new Mongof({
             console.log("Check out the content of the following file: ", MyAwesomeCollection._options.outputFile);
 
             // Close database
-            MyAwesomeCollection.database.close();
+            MyAwesomeCollection.client.close();
         });
     });
 });
