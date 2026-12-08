@@ -82,7 +82,7 @@ var MyDatabase = new Mongof({
             console.log("Check out the content of the following file: ", MyAwesomeCollection._options.outputFile);
 
             // Close database
-            MyAwesomeCollection.database.close();
+            MyAwesomeCollection.client.close();
         });
     });
 });
@@ -90,17 +90,20 @@ var MyDatabase = new Mongof({
 
 ## :memo: Documentation
 
-### `Mongof(options, callback)`
+### `Mongof(options, callback)` <sup><small><kbd>function</kbd></small></sup>
+
 Creates a new instance of Mongof.
 
 #### Params
 - **Object** `options`: An object containing the following properties:
+
  - `collections` (Array): An array of objects with the needed fields for initing the collections that should be inited (default: `[]`).
  - `ignore_sync_for` (Array): An array with Mongo collection method names for that sync should be diabled (default: `[]`).
  - `ignore_callback_for` (array): An array with Mongo collection method names for that callback should be diabled (default: `["find", "findOne"]`).
  - `uri` (String): The databse uri.
  - `db` (String): The databse name. If provided, the `uri` field will be overriden, with the `localhost:27017` Mongo databse uri.
 - **Function** `callback`: The callback function. Called with `err`, `collections` and `data`. `collections` is an object like this:
+
   ```js
   {
      "collectionName": <collectionObject>
@@ -112,7 +115,8 @@ Creates a new instance of Mongof.
 #### Return
 - **EventEmitter** The instance of Mongof object.
 
-### `addInCache(uri, dbObj, colName, colObj)`
+### `addInCache(uri, dbObj, colName, colObj)` <sup><small><kbd>function</kbd></small></sup>
+
 Cache database and collection in the internal cache.
 
 #### Params
@@ -124,7 +128,8 @@ Cache database and collection in the internal cache.
 #### Return
 - **Mongof** The `Mongof` instance.
 
-### `getDatabase(uri, callback)`
+### `getDatabase(uri, callback)` <sup><small><kbd>function</kbd></small></sup>
+
 Returns (via callback) a database object from cache or fetched via Mongo functions.
 
 #### Params
@@ -134,7 +139,8 @@ Returns (via callback) a database object from cache or fetched via Mongo functio
 #### Return
 - **Mongof** The `Mongof` instance.
 
-### `getCollection(dbUri, collection, callback)`
+### `getCollection(dbUri, collection, callback)` <sup><small><kbd>function</kbd></small></sup>
+
 Returns (via callback) the collection object from cache
 
 #### Params
@@ -145,11 +151,13 @@ Returns (via callback) the collection object from cache
 #### Return
 - **Mongof** The `Mongof` instance.
 
-### `initCollection(options, callback)`
+### `initCollection(options, callback)` <sup><small><kbd>function</kbd></small></sup>
+
 Inits the collection and returns the collection instance.
 
 #### Params
 - **Object** `options`: An object containing the following properties:
+
  - `inputFile` (String): The path to the input file.
  - `outputFile` (String): The path to the output file.
  - `collection` (String): The collection that should be synced.
